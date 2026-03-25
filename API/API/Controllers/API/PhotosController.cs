@@ -35,6 +35,7 @@ namespace API.Controllers.API {
           *    SELECT f.Id, f.Name, f.Description, f.File, c.Category
           *    FROM Photography f INNER JOIN Category c 
           *             ON f.CategoryFK=c.Id
+          *    ORDER BY f.Name
           */
 
          var listaFotos=await _context.Photos
@@ -45,6 +46,7 @@ namespace API.Controllers.API {
                                          Image = f.File,
                                          Category = f.Category.Name
                                       })
+                                      .OrderBy(f => f.Title)
                                       .ToListAsync();
 
 
