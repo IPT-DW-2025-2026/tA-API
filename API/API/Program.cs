@@ -1,4 +1,5 @@
 using API.Data;
+using API.Data.Seed;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -15,11 +16,19 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
+
+
+
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if(app.Environment.IsDevelopment()) {
    app.UseMigrationsEndPoint();
+
+   // Invocar o seed da BD
+   app.UseItToSeedSqlServer();
 }
 else {
    app.UseExceptionHandler("/Home/Error");
