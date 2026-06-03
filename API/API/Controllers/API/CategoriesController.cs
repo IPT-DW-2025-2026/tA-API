@@ -2,6 +2,7 @@
 using API.Models;
 using API.Models.ViewModels;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,7 +15,10 @@ using System.Threading.Tasks;
 namespace API.Controllers.API {
    [Route("api/[controller]")]
    [ApiController]
+   //   [Authorize] // só pessoas autenticadas podem aceder a este controlador
+   [Authorize(AuthenticationSchemes ="Bearer")] // Autenticação por JWT
    public class CategoriesController:ControllerBase {
+
       private readonly ApplicationDbContext _context;
 
       public CategoriesController(ApplicationDbContext context) {
@@ -23,6 +27,7 @@ namespace API.Controllers.API {
 
       // GET: api/Categories
       [HttpGet]
+      [AllowAnonymous] // este método é público, ou seja, qualquer pessoa pode aceder a ele
       public async Task<ActionResult<IEnumerable<CategoryDTO>>> GetCategories() {
 
          /* _context.Categories.ToListAsync() its a LINQ command that means
@@ -44,6 +49,7 @@ namespace API.Controllers.API {
 
       // GET: api/Categories/5
       [HttpGet("{id}")]
+      [AllowAnonymous]
       public async Task<ActionResult<CategorySimplerDTO>> GetCategory(int id) {
 
          // in LINQ
@@ -67,30 +73,32 @@ namespace API.Controllers.API {
          return category;
       }
 
-      // PUT: api/Categories/5
-      // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-      [HttpPut("{id}")]
-      public async Task<IActionResult> PutCategory(int id, Category category) {
-         if(id != category.Id) {
-            return BadRequest();
-         }
 
-         _context.Entry(category).State = EntityState.Modified;
 
-         try {
-            await _context.SaveChangesAsync();
-         }
-         catch(DbUpdateConcurrencyException) {
-            if(!CategoryExists(id)) {
-               return NotFound();
-            }
-            else {
-               throw;
-            }
-         }
+      //// PUT: api/Categories/5
+      //// To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+      //[HttpPut("{id}")]
+      //public async Task<IActionResult> PutCategory(int id, Category category) {
+      //   if(id != category.Id) {
+      //      return BadRequest();
+      //   }
 
-         return NoContent();
-      }
+      //   _context.Entry(category).State = EntityState.Modified;
+
+      //   try {
+      //      await _context.SaveChangesAsync();
+      //   }
+      //   catch(DbUpdateConcurrencyException) {
+      //      if(!CategoryExists(id)) {
+      //         return NotFound();
+      //      }
+      //      else {
+      //         throw;
+      //      }
+      //   }
+
+      //   return NoContent();
+      //}
 
 
 
@@ -100,7 +108,7 @@ namespace API.Controllers.API {
       // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
       [HttpPost]
       public async Task<ActionResult<CategorySimplerDTO>> PostCategory(CategorySimplerDTO nomeCategoria) {
-         
+
          Category category = new() {
             Name = nomeCategoria.Name
          };
@@ -126,22 +134,24 @@ namespace API.Controllers.API {
 
 
 
-      // DELETE: api/Categories/5
-      [HttpDelete("{id}")]
-      public async Task<IActionResult> DeleteCategory(int id) {
-         var category = await _context.Categories.FindAsync(id);
-         if(category == null) {
-            return NotFound();
-         }
+      //// DELETE: api/Categories/5
+      //[HttpDelete("{id}")]
+      //public async Task<IActionResult> DeleteCategory(int id) {
+      //   var category = await _context.Categories.FindAsync(id);
+      //   if(category == null) {
+      //      return NotFound();
+      //   }
 
-         _context.Categories.Remove(category);
-         await _context.SaveChangesAsync();
+      //   _context.Categories.Remove(category);
+      //   await _context.SaveChangesAsync();
 
-         return NoContent();
-      }
+      //   return NoContent();
+      //}
 
-      private bool CategoryExists(int id) {
-         return _context.Categories.Any(e => e.Id == id);
-      }
+      //private bool CategoryExists(int id) {
+      //   return _context.Categories.Any(e => e.Id == id);
+      //}
+
+
    }
 }
