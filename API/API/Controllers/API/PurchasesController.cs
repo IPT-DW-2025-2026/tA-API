@@ -22,8 +22,13 @@ namespace API.Controllers.API {
       [HttpGet]
       public async Task<ActionResult<IEnumerable<PurchaseDTO>>> GetPurchase() {
 
+         // identificação da pessoa que se autenticou
+         var userID=User.Identity!.Name;
+
+         // filtragem dos dados das Compras para o utilizador autenticado
          var compras = await _context.Purchases
                                      .Include(p => p.Buyer)
+                                     .Where(p => p.Buyer.UserName == userID)
                                      .Include(p => p.ListOfPhotos)
                                      .Select(p=>new PurchaseDTO{
                                         PurchaseId = p.Id,
