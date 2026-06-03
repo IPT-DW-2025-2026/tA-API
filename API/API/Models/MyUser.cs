@@ -52,8 +52,13 @@ namespace API.Models {
       /// </summary>
       public ICollection<Purchase> ListOfPurchase { get; set; } = [];
 
-
-
+      /// <summary>
+      /// 'nome de utilizador' do cliente, 
+      /// que será utilizado para autenticação e login na aplicação
+      /// Fará a 'ponte' entre os dados da autenticação e os dados do negócio
+      /// </summary>
+      [StringLength(50)]
+      public string UserName { get; set; } = "";
 
    }
 }
