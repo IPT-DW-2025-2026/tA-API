@@ -3,11 +3,14 @@ using Microsoft.EntityFrameworkCore;
 
 using API.Models;
 using API.Data;
+using API.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 
 namespace API.Controllers.API {
 
    [Route("api/[controller]")]
    [ApiController]
+   [Authorize(AuthenticationSchemes = "Bearer")]
    public class PurchasesController:ControllerBase {
 
       private readonly ApplicationDbContext _context;
@@ -17,11 +20,21 @@ namespace API.Controllers.API {
 
       // GET: api/Purchase
       [HttpGet]
-      public async Task<ActionResult<IEnumerable<Purchase>>> GetPurchase() {
+      public async Task<ActionResult<IEnumerable<PurchaseDTO>>> GetPurchase() {
 
          var compras = await _context.Purchases
                                      .Include(p => p.Buyer)
                                      .Include(p => p.ListOfPhotos)
+                                     .Select(p=>new PurchaseDTO{
+                                        PurchaseId = p.Id,
+                                        PurchaseDate = p.Date,
+                                        State = p.State.ToString(),
+                                        BuyerName = p.Buyer.Name,
+                                        Photos = p.ListOfPhotos.Select(ph => new PurchaseDTO.PhotoDTO {
+                                           PhotoId = ph.Id,
+                                           Name = ph.File
+                                        }).ToList()
+                                     })
                                      .ToListAsync();
 
          return compras;
