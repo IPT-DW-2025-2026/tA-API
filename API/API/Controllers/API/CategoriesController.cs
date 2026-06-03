@@ -15,7 +15,8 @@ using System.Threading.Tasks;
 namespace API.Controllers.API {
    [Route("api/[controller]")]
    [ApiController]
-   [Authorize] // só pessoas autenticadas podem aceder a este controlador
+   //   [Authorize] // só pessoas autenticadas podem aceder a este controlador
+   [Authorize(AuthenticationSchemes ="Bearer")] // Autenticação por JWT
    public class CategoriesController:ControllerBase {
 
       private readonly ApplicationDbContext _context;
